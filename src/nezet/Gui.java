@@ -51,6 +51,12 @@ public class Gui extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         txaViszjel = new javax.swing.JTextArea();
         jPanel4 = new javax.swing.JPanel();
+        lblKep1 = new javax.swing.JLabel();
+        lblKep2 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txaEredmeny = new javax.swing.JTextArea();
+        btnStart = new javax.swing.JButton();
+        jPanel7 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
         btnHarcos = new javax.swing.JRadioButton();
         btnSarkany = new javax.swing.JRadioButton();
@@ -59,11 +65,8 @@ public class Gui extends javax.swing.JFrame {
         btnVarazspalca = new javax.swing.JRadioButton();
         btnIj = new javax.swing.JRadioButton();
         btnKard = new javax.swing.JRadioButton();
-        lblKep1 = new javax.swing.JLabel();
-        lblKep2 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        txaEredmeny = new javax.swing.JTextArea();
-        btnStart = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -230,10 +233,27 @@ public class Gui extends javax.swing.JFrame {
                     .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(33, 33, 33)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(97, Short.MAX_VALUE))
+                .addContainerGap(136, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Gombok", jPanel3);
+
+        lblKep1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/kepek/Harcos.PNG"))); // NOI18N
+
+        lblKep2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/kepek/Kard.PNG"))); // NOI18N
+
+        txaEredmeny.setColumns(20);
+        txaEredmeny.setRows(5);
+        jScrollPane2.setViewportView(txaEredmeny);
+
+        btnStart.setText("Start");
+        btnStart.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnStartActionPerformed(evt);
+            }
+        });
+
+        jPanel7.setBorder(javax.swing.BorderFactory.createTitledBorder("Játék beállítások"));
 
         jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder("Ellenség"));
 
@@ -248,9 +268,19 @@ public class Gui extends javax.swing.JFrame {
 
         buttonGroup2.add(btnSarkany);
         btnSarkany.setText("Sárkány");
+        btnSarkany.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSarkanyActionPerformed(evt);
+            }
+        });
 
         buttonGroup2.add(btnVarazslo);
         btnVarazslo.setText("Varázsló");
+        btnVarazslo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVarazsloActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -262,7 +292,7 @@ public class Gui extends javax.swing.JFrame {
                     .addComponent(btnHarcos)
                     .addComponent(btnVarazslo)
                     .addComponent(btnSarkany))
-                .addContainerGap())
+                .addContainerGap(17, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -280,13 +310,28 @@ public class Gui extends javax.swing.JFrame {
 
         buttonGroup3.add(btnVarazspalca);
         btnVarazspalca.setText("Varázspálca");
+        btnVarazspalca.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVarazspalcaActionPerformed(evt);
+            }
+        });
 
         buttonGroup3.add(btnIj);
         btnIj.setText("Íj");
+        btnIj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIjActionPerformed(evt);
+            }
+        });
 
         buttonGroup3.add(btnKard);
         btnKard.setSelected(true);
         btnKard.setText("Kard");
+        btnKard.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnKardActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -312,20 +357,30 @@ public class Gui extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        lblKep1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/kepek/Harcos.PNG"))); // NOI18N
+        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
+        jPanel7.setLayout(jPanel7Layout);
+        jPanel7Layout.setHorizontalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        jPanel7Layout.setVerticalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+        );
 
-        lblKep2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/kepek/Kard.PNG"))); // NOI18N
+        jLabel1.setText("A fegyvered:");
 
-        txaEredmeny.setColumns(20);
-        txaEredmeny.setRows(5);
-        jScrollPane2.setViewportView(txaEredmeny);
-
-        btnStart.setText("Start");
-        btnStart.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnStartActionPerformed(evt);
-            }
-        });
+        jLabel2.setText("Az ellenséged:");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -334,36 +389,39 @@ public class Gui extends javax.swing.JFrame {
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(60, 60, 60)
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(29, 29, 29)
-                        .addComponent(lblKep1, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                        .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(43, 43, 43))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                        .addComponent(lblKep2)
-                        .addGap(58, 58, 58))))
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(82, 82, 82)
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(163, 163, 163)
                         .addComponent(btnStart)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(82, Short.MAX_VALUE))
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(lblKep1, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(44, 44, 44)
+                        .addComponent(jLabel2)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblKep2)
+                    .addComponent(jLabel1))
+                .addGap(32, 32, 32))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(32, 32, 32)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(14, 14, 14)
+                .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblKep2)
@@ -468,12 +526,49 @@ public class Gui extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAlapActionPerformed
 
     private void btnHarcosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHarcosActionPerformed
-        // TODO add your handling code here:
+if (btnHarcos.isSelected())
+        lblKep1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/kepek/Harcos.PNG")));        // TODO add your handling code here:
     }//GEN-LAST:event_btnHarcosActionPerformed
 
     private void btnStartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStartActionPerformed
-// TODO add your handling code here:
+
+    if (btnHarcos.isSelected())
+    if (btnKard.isSelected())
+    txaEredmeny.setText("Nyertél!");
+    else txaEredmeny.setText("Vesztettél!");
+    if (btnIj.isSelected())
+    txaEredmeny.setText("Nyertél!");
+    else txaEredmeny.setText("Vesztettél!");
+    if (btnSarkany.isSelected())
+    if (btnVarazspalca.isSelected())
+    txaEredmeny.setText("Nyertél!");
+    else txaEredmeny.setText("Vesztettél!");
     }//GEN-LAST:event_btnStartActionPerformed
+
+    private void btnVarazsloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVarazsloActionPerformed
+if (btnVarazslo.isSelected())
+        lblKep1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/kepek/VarazsloKicsi.PNG")));        // TODO add your handling code here:
+    }//GEN-LAST:event_btnVarazsloActionPerformed
+
+    private void btnSarkanyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSarkanyActionPerformed
+if (btnSarkany.isSelected())
+        lblKep1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/kepek/SarkanyKicsi.PNG")));        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSarkanyActionPerformed
+
+    private void btnKardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKardActionPerformed
+if (btnKard.isSelected())
+        lblKep2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/kepek/Kard.PNG")));        // TODO add your handling code here:
+    }//GEN-LAST:event_btnKardActionPerformed
+
+    private void btnIjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIjActionPerformed
+if (btnIj.isSelected())
+        lblKep2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/kepek/Ij.PNG")));        // TODO add your handling code here:
+    }//GEN-LAST:event_btnIjActionPerformed
+
+    private void btnVarazspalcaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVarazspalcaActionPerformed
+if (btnVarazspalca.isSelected())
+        lblKep2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/kepek/Varazspalca.PNG")));        // TODO add your handling code here:
+    }//GEN-LAST:event_btnVarazspalcaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -529,12 +624,15 @@ public class Gui extends javax.swing.JFrame {
     private javax.swing.ButtonGroup buttonGroup2;
     private javax.swing.ButtonGroup buttonGroup3;
     private javax.swing.JCheckBox cbxVel;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
